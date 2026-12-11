@@ -1,0 +1,524 @@
+<!DOCTYPE html>
+<html lang="bn" class="scroll-smooth">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ClickSave — এক ক্লিকে ভিডিও ও অডিও ডাউনলোড (Full HD)</title>
+<meta name="description" content="YouTube, Facebook, Instagram, TikTok সহ যেকোনো সাইট থেকে এক ক্লিকে Full HD ভিডিও ও MP3 অডিও ডাউনলোড করুন।">
+<meta name="theme-color" content="#07070f">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<style>
+  :root{ --brand1:#7c5cff; --brand2:#22d3ee; --brand3:#ff4ecd; }
+  html,body{ font-family:'Inter','Hind Siliguri',system-ui,sans-serif; background:#07070f; color:#e8e8f5; }
+  body{ overflow-x:hidden; }
+  .grad-text{ background:linear-gradient(90deg,var(--brand2),var(--brand1) 50%,var(--brand3)); -webkit-background-clip:text; background-clip:text; color:transparent; }
+  .grad-bg{ background:linear-gradient(135deg,var(--brand1),var(--brand3)); }
+  .glass{ background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025)); border:1px solid rgba(255,255,255,.09); backdrop-filter:blur(18px); -webkit-backdrop-filter:blur(18px); }
+  .orb{ position:fixed; border-radius:9999px; filter:blur(110px); opacity:.35; pointer-events:none; z-index:0; animation:float 14s ease-in-out infinite; }
+  @keyframes float{ 0%,100%{transform:translate(0,0)} 50%{transform:translate(40px,-50px)} }
+  .grid-bg{ position:fixed; inset:0; z-index:0; pointer-events:none;
+    background-image:linear-gradient(rgba(255,255,255,.035) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.035) 1px,transparent 1px);
+    background-size:56px 56px; mask-image:radial-gradient(ellipse at top,#000 20%,transparent 70%); -webkit-mask-image:radial-gradient(ellipse at top,#000 20%,transparent 70%); }
+  .glow-border{ position:relative; }
+  .glow-border::before{ content:""; position:absolute; inset:-1px; border-radius:inherit; padding:1px;
+    background:linear-gradient(120deg,var(--brand2),var(--brand1),var(--brand3),var(--brand2)); background-size:300% 300%; animation:shift 6s linear infinite;
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0); -webkit-mask-composite:xor; mask-composite:exclude; opacity:.75; pointer-events:none; }
+  @keyframes shift{ 0%{background-position:0% 50%} 100%{background-position:300% 50%} }
+  .btn-main{ background:linear-gradient(135deg,var(--brand1),var(--brand3)); box-shadow:0 10px 40px -10px rgba(124,92,255,.8); transition:.25s; }
+  .btn-main:hover{ transform:translateY(-2px); box-shadow:0 16px 50px -10px rgba(255,78,205,.7); }
+  .btn-main:active{ transform:translateY(0) scale(.98); }
+  .btn-main:disabled{ opacity:.6; cursor:wait; transform:none; }
+  .chip{ transition:.2s; cursor:pointer; border:1px solid rgba(255,255,255,.1); background:rgba(255,255,255,.04); }
+  .chip:hover{ background:rgba(255,255,255,.09); }
+  .chip.active{ background:linear-gradient(135deg,rgba(124,92,255,.35),rgba(255,78,205,.25)); border-color:rgba(167,139,250,.8); color:#fff; box-shadow:0 0 0 3px rgba(124,92,255,.15); }
+  .spinner{ width:22px; height:22px; border:3px solid rgba(255,255,255,.3); border-top-color:#fff; border-radius:50%; animation:spin .7s linear infinite; }
+  @keyframes spin{ to{ transform:rotate(360deg) } }
+  .fade-up{ animation:fadeUp .6s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes fadeUp{ from{opacity:0; transform:translateY(18px)} to{opacity:1; transform:none} }
+  .toast{ animation:fadeUp .35s both; }
+  input,select{ outline:none; }
+  ::-webkit-scrollbar{ width:8px } ::-webkit-scrollbar-thumb{ background:#2a2a45; border-radius:8px }
+  .progress-bar{ background:linear-gradient(90deg,var(--brand2),var(--brand1),var(--brand3)); background-size:200% 100%; animation:shift 2s linear infinite; }
+  details>summary{ list-style:none; cursor:pointer } details>summary::-webkit-details-marker{ display:none }
+  details[open] .chev{ transform:rotate(180deg) }
+  .marquee{ display:flex; gap:14px; width:max-content; animation:marq 30s linear infinite; }
+  @keyframes marq{ to{ transform:translateX(-50%) } }
+</style>
+</head>
+<body class="min-h-screen relative">
+
+<div class="grid-bg"></div>
+<div class="orb w-96 h-96 bg-violet-600 -top-20 -left-20"></div>
+<div class="orb w-96 h-96 bg-cyan-500 top-1/3 -right-24" style="animation-delay:-5s"></div>
+<div class="orb w-80 h-80 bg-fuchsia-600 bottom-0 left-1/3" style="animation-delay:-9s"></div>
+
+<!-- NAV -->
+<header class="relative z-20">
+  <div class="max-w-6xl mx-auto px-5 py-5 flex items-center justify-between">
+    <a href="#" class="flex items-center gap-2.5">
+      <span class="w-10 h-10 rounded-xl grad-bg grid place-items-center shadow-lg shadow-violet-500/30">
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
+      </span>
+      <span class="text-xl font-extrabold tracking-tight">Click<span class="grad-text">Save</span></span>
+    </a>
+    <nav class="hidden md:flex items-center gap-7 text-sm text-slate-300">
+      <a href="#features" class="hover:text-white transition">সুবিধা</a>
+      <a href="#how" class="hover:text-white transition">কিভাবে কাজ করে</a>
+      <a href="#faq" class="hover:text-white transition">প্রশ্নোত্তর</a>
+    </nav>
+    <button id="openSettings" class="glass rounded-xl px-4 py-2 text-sm flex items-center gap-2 hover:bg-white/10 transition">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09a1.65 1.65 0 0 0-1-1.51 1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09a1.65 1.65 0 0 0 1.51-1 1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33h0a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51h0a1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82v0a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      সেটিংস
+      <span id="apiDot" class="w-2 h-2 rounded-full bg-amber-400"></span>
+    </button>
+  </div>
+</header>
+
+<main class="relative z-10">
+  <!-- HERO -->
+  <section class="max-w-4xl mx-auto px-5 pt-8 md:pt-14 pb-10 text-center">
+    <div class="fade-up inline-flex items-center gap-2 glass rounded-full px-4 py-1.5 text-xs md:text-sm text-slate-300 mb-6">
+      <span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span></span>
+      ফ্রি • কোনো রেজিস্ট্রেশন নেই • Full HD পর্যন্ত
+    </div>
+    <h1 class="fade-up text-4xl sm:text-5xl md:text-6xl font-bold leading-[1.2] tracking-tight" style="animation-delay:.08s">
+      যেকোনো সাইট থেকে <br class="hidden sm:block"><span class="grad-text">এক ক্লিকে ডাউনলোড</span>
+    </h1>
+    <p class="fade-up mt-5 text-slate-400 text-base md:text-lg max-w-2xl mx-auto" style="animation-delay:.16s">
+      লিংক পেস্ট করুন, কোয়ালিটি বেছে নিন আর ডাউনলোড চাপুন। YouTube, Facebook, Instagram, TikTok, Twitter(X) সহ শত শত সাইটের ভিডিও ও অডিও।
+    </p>
+
+    <!-- DOWNLOADER CARD -->
+    <div class="fade-up glow-border glass rounded-3xl mt-9 p-4 md:p-6 text-left shadow-2xl shadow-violet-950/50" style="animation-delay:.24s">
+      <!-- URL input -->
+      <div class="flex flex-col md:flex-row gap-3">
+        <div class="relative flex-1">
+          <span class="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71"/><path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71"/></svg>
+          </span>
+          <input id="urlInput" type="url" inputmode="url" autocomplete="off" spellcheck="false"
+            placeholder="এখানে ভিডিওর লিংক পেস্ট করুন…"
+            class="w-full bg-black/40 border border-white/10 focus:border-violet-400/70 focus:ring-4 focus:ring-violet-500/15 rounded-2xl pl-12 pr-28 py-4 text-base placeholder:text-slate-500 transition">
+          <div class="absolute right-2 top-1/2 -translate-y-1/2 flex gap-1">
+            <button id="clearBtn" class="hidden w-9 h-9 rounded-lg hover:bg-white/10 text-slate-400" title="মুছুন">✕</button>
+            <button id="pasteBtn" class="px-3 h-9 rounded-lg bg-white/10 hover:bg-white/20 text-sm font-medium transition">পেস্ট</button>
+          </div>
+        </div>
+        <button id="goBtn" class="btn-main rounded-2xl px-8 py-4 font-semibold text-white flex items-center justify-center gap-2.5 min-w-[190px]">
+          <span id="goIcon"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg></span>
+          <span id="goText">ডাউনলোড</span>
+        </button>
+      </div>
+
+      <!-- detected -->
+      <div id="detected" class="hidden mt-4 flex items-center gap-3 bg-black/30 border border-white/5 rounded-2xl p-3">
+        <img id="thumb" alt="" class="hidden w-28 h-16 object-cover rounded-xl bg-white/5">
+        <div class="min-w-0 flex-1">
+          <div class="flex items-center gap-2 text-sm"><span id="platDot" class="w-2 h-2 rounded-full bg-emerald-400"></span><span id="platName" class="font-semibold"></span><span class="text-slate-500">শনাক্ত হয়েছে</span></div>
+          <div id="platUrl" class="text-xs text-slate-500 truncate mt-0.5"></div>
+        </div>
+      </div>
+
+      <!-- Options -->
+      <div class="grid md:grid-cols-2 gap-5 mt-5">
+        <div>
+          <div class="text-xs uppercase tracking-wider text-slate-500 mb-2.5 font-semibold">ফরম্যাট</div>
+          <div class="grid grid-cols-3 gap-2" id="modeGroup">
+            <button data-mode="auto" class="chip active rounded-xl py-3 text-sm font-medium flex items-center justify-center gap-2">🎬 ভিডিও</button>
+            <button data-mode="audio" class="chip rounded-xl py-3 text-sm font-medium flex items-center justify-center gap-2">🎧 অডিও</button>
+            <button data-mode="mute" class="chip rounded-xl py-3 text-sm font-medium flex items-center justify-center gap-2">🔇 মিউট</button>
+          </div>
+        </div>
+        <div>
+          <div id="qualityLabel" class="text-xs uppercase tracking-wider text-slate-500 mb-2.5 font-semibold">কোয়ালিটি</div>
+          <div id="videoQ" class="grid grid-cols-4 gap-2">
+            <button data-q="2160" class="chip rounded-xl py-3 text-sm font-medium">4K</button>
+            <button data-q="1440" class="chip rounded-xl py-3 text-sm font-medium">2K</button>
+            <button data-q="1080" class="chip active rounded-xl py-3 text-sm font-medium">1080p<span class="block text-[10px] text-violet-300 -mt-0.5">Full HD</span></button>
+            <button data-q="720" class="chip rounded-xl py-3 text-sm font-medium">720p</button>
+          </div>
+          <div id="audioQ" class="hidden grid grid-cols-4 gap-2">
+            <button data-a="mp3" class="chip active rounded-xl py-3 text-sm font-medium">MP3</button>
+            <button data-a="ogg" class="chip rounded-xl py-3 text-sm font-medium">OGG</button>
+            <button data-a="opus" class="chip rounded-xl py-3 text-sm font-medium">OPUS</button>
+            <button data-a="wav" class="chip rounded-xl py-3 text-sm font-medium">WAV</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- progress -->
+      <div id="progressWrap" class="hidden mt-5">
+        <div class="flex justify-between text-xs text-slate-400 mb-2"><span id="progText">প্রসেস হচ্ছে…</span><span id="progPct">0%</span></div>
+        <div class="h-2 rounded-full bg-white/10 overflow-hidden"><div id="progBar" class="progress-bar h-full rounded-full transition-all duration-300" style="width:0%"></div></div>
+      </div>
+
+      <!-- result -->
+      <div id="result" class="hidden mt-5"></div>
+    </div>
+
+    <!-- Platforms -->
+    <div class="mt-10 relative overflow-hidden" style="mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent);-webkit-mask-image:linear-gradient(90deg,transparent,#000 15%,#000 85%,transparent)">
+      <div class="marquee text-sm text-slate-300" id="marquee"></div>
+    </div>
+  </section>
+
+  <!-- HISTORY -->
+  <section id="historySec" class="hidden max-w-4xl mx-auto px-5 pb-10">
+    <div class="flex items-center justify-between mb-3">
+      <h2 class="text-lg font-semibold">সাম্প্রতিক ডাউনলোড</h2>
+      <button id="clearHistory" class="text-xs text-slate-400 hover:text-rose-400 transition">সব মুছুন</button>
+    </div>
+    <div id="historyList" class="space-y-2"></div>
+  </section>
+
+  <!-- FEATURES -->
+  <section id="features" class="max-w-6xl mx-auto px-5 py-16">
+    <div class="text-center mb-12">
+      <h2 class="text-3xl md:text-4xl font-bold">কেন <span class="grad-text">ClickSave</span>?</h2>
+      <p class="text-slate-400 mt-3">দ্রুত, সহজ, ঝামেলাহীন — শুধু যা দরকার তাই।</p>
+    </div>
+    <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
+      <div class="glass rounded-2xl p-6 hover:-translate-y-1 transition duration-300"><div class="text-3xl mb-3">⚡</div><h3 class="font-semibold text-lg mb-1">এক ক্লিক ডাউনলোড</h3><p class="text-slate-400 text-sm leading-relaxed">লিংক কপি করলেই অটো পেস্ট প্রস্তাব, তারপর শুধু একটি বাটন।</p></div>
+      <div class="glass rounded-2xl p-6 hover:-translate-y-1 transition duration-300"><div class="text-3xl mb-3">🎞️</div><h3 class="font-semibold text-lg mb-1">Full HD ও 4K</h3><p class="text-slate-400 text-sm leading-relaxed">1080p, 2K ও 4K পর্যন্ত — ভিডিওতে যা আছে তার সর্বোচ্চ কোয়ালিটি।</p></div>
+      <div class="glass rounded-2xl p-6 hover:-translate-y-1 transition duration-300"><div class="text-3xl mb-3">🎧</div><h3 class="font-semibold text-lg mb-1">অডিও / MP3</h3><p class="text-slate-400 text-sm leading-relaxed">MP3, OGG, OPUS, WAV — যেকোনো ভিডিও থেকে শুধু গান বা অডিও।</p></div>
+      <div class="glass rounded-2xl p-6 hover:-translate-y-1 transition duration-300"><div class="text-3xl mb-3">🌐</div><h3 class="font-semibold text-lg mb-1">শত শত সাইট</h3><p class="text-slate-400 text-sm leading-relaxed">YouTube, Facebook, Instagram, TikTok, X, Reddit, Vimeo, SoundCloud ও আরও অনেক।</p></div>
+      <div class="glass rounded-2xl p-6 hover:-translate-y-1 transition duration-300"><div class="text-3xl mb-3">🔒</div><h3 class="font-semibold text-lg mb-1">প্রাইভেসি</h3><p class="text-slate-400 text-sm leading-relaxed">কোনো লগইন নেই। ইতিহাস শুধু আপনার ব্রাউজারেই সেভ থাকে।</p></div>
+      <div class="glass rounded-2xl p-6 hover:-translate-y-1 transition duration-300"><div class="text-3xl mb-3">📱</div><h3 class="font-semibold text-lg mb-1">সব ডিভাইসে</h3><p class="text-slate-400 text-sm leading-relaxed">মোবাইল, ট্যাবলেট বা পিসি — সব স্ক্রিনে পারফেক্ট রেসপন্সিভ।</p></div>
+    </div>
+  </section>
+
+  <!-- HOW -->
+  <section id="how" class="max-w-5xl mx-auto px-5 py-16">
+    <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">মাত্র <span class="grad-text">৩ ধাপে</span></h2>
+    <div class="grid md:grid-cols-3 gap-5">
+      <div class="glass rounded-2xl p-7 text-center"><div class="w-12 h-12 mx-auto rounded-full grad-bg grid place-items-center font-bold text-lg mb-4">১</div><h3 class="font-semibold mb-1">লিংক কপি করুন</h3><p class="text-sm text-slate-400">যেকোনো ভিডিও বা অডিওর লিংক কপি করুন।</p></div>
+      <div class="glass rounded-2xl p-7 text-center"><div class="w-12 h-12 mx-auto rounded-full grad-bg grid place-items-center font-bold text-lg mb-4">২</div><h3 class="font-semibold mb-1">পেস্ট করুন</h3><p class="text-sm text-slate-400">বক্সে পেস্ট করুন ও কোয়ালিটি বেছে নিন।</p></div>
+      <div class="glass rounded-2xl p-7 text-center"><div class="w-12 h-12 mx-auto rounded-full grad-bg grid place-items-center font-bold text-lg mb-4">৩</div><h3 class="font-semibold mb-1">ডাউনলোড চাপুন</h3><p class="text-sm text-slate-400">ফাইল সরাসরি আপনার ডিভাইসে সেভ হবে।</p></div>
+    </div>
+  </section>
+
+  <!-- FAQ -->
+  <section id="faq" class="max-w-3xl mx-auto px-5 py-16">
+    <h2 class="text-3xl md:text-4xl font-bold text-center mb-10">সাধারণ <span class="grad-text">প্রশ্নোত্তর</span></h2>
+    <div class="space-y-3" id="faqList"></div>
+  </section>
+</main>
+
+<footer class="relative z-10 border-t border-white/5 mt-10">
+  <div class="max-w-6xl mx-auto px-5 py-8 text-center text-sm text-slate-500 space-y-2">
+    <p>শুধুমাত্র নিজের কনটেন্ট বা যেসব কনটেন্ট ডাউনলোডের অনুমতি/লাইসেন্স আছে সেগুলোই ডাউনলোড করুন। কপিরাইট ও প্ল্যাটফর্মের নীতিমালা মানার দায়িত্ব ব্যবহারকারীর।</p>
+    <p>© <span id="yr"></span> ClickSave. সর্বস্বত্ব সংরক্ষিত।</p>
+  </div>
+</footer>
+
+<!-- SETTINGS MODAL -->
+<div id="modal" class="hidden fixed inset-0 z-50 grid place-items-center p-4 bg-black/70 backdrop-blur-sm">
+  <div class="glass bg-[#0d0d1a] rounded-3xl w-full max-w-lg p-6 md:p-7 max-h-[92vh] overflow-y-auto fade-up" style="background:#0d0d1af2">
+    <div class="flex items-center justify-between mb-4">
+      <h3 class="text-xl font-bold">⚙️ ডাউনলোড সার্ভার সেটিংস</h3>
+      <button id="closeSettings" class="w-9 h-9 rounded-lg hover:bg-white/10">✕</button>
+    </div>
+    <p class="text-sm text-slate-400 leading-relaxed mb-5">
+      ব্রাউজার থেকে সরাসরি YouTube/Facebook-এর ভিডিও নামানো সম্ভব নয় (CORS ও সিকিউরিটি)। তাই একটি <b class="text-slate-200">ডাউনলোড ইঞ্জিন (API)</b> লাগে। এই সাইট <a class="text-cyan-300 underline" href="https://github.com/imputnet/cobalt/blob/main/docs/api.md" target="_blank" rel="noopener">Cobalt API</a>-সামঞ্জস্যপূর্ণ যেকোনো সার্ভারের সাথে কাজ করে। নিজের সার্ভারে Cobalt হোস্ট করে এর URL এখানে দিন।
+    </p>
+    <label class="text-xs uppercase tracking-wider text-slate-500 font-semibold">API URL</label>
+    <input id="apiUrl" type="url" placeholder="https://your-cobalt-server.com/" class="w-full mt-1.5 mb-4 bg-black/40 border border-white/10 focus:border-violet-400/70 rounded-xl px-4 py-3 text-sm">
+    <label class="text-xs uppercase tracking-wider text-slate-500 font-semibold">API Key (ঐচ্ছিক)</label>
+    <input id="apiKey" type="password" placeholder="Api-Key / Bearer token" class="w-full mt-1.5 mb-4 bg-black/40 border border-white/10 focus:border-violet-400/70 rounded-xl px-4 py-3 text-sm">
+    <label class="text-xs uppercase tracking-wider text-slate-500 font-semibold">Auth টাইপ</label>
+    <select id="authType" class="w-full mt-1.5 mb-5 bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-sm">
+      <option value="Api-Key">Api-Key</option>
+      <option value="Bearer">Bearer</option>
+    </select>
+    <div class="flex gap-3">
+      <button id="saveSettings" class="btn-main flex-1 rounded-xl py-3 font-semibold">সেভ করুন</button>
+      <button id="testSettings" class="glass flex-1 rounded-xl py-3 font-medium hover:bg-white/10">টেস্ট</button>
+    </div>
+    <p id="testMsg" class="text-sm mt-3 hidden"></p>
+  </div>
+</div>
+
+<!-- TOASTS -->
+<div id="toasts" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-[60] flex flex-col gap-2 items-center w-[92%] max-w-md"></div>
+
+<script>
+(() => {
+  // ====== কনফিগ ======
+  // এখানে ডিফল্ট API URL বসাতে পারেন (আপনার নিজের Cobalt সার্ভার)। যেমন: "https://api.yourdomain.com/"
+  const DEFAULT_API = "";
+
+  const $ = s => document.querySelector(s);
+  const $$ = s => [...document.querySelectorAll(s)];
+  const store = {
+    get:(k,d)=>{ try{ const v=localStorage.getItem(k); return v===null?d:JSON.parse(v);}catch{return d;} },
+    set:(k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)); }catch{} }
+  };
+
+  const state = { mode:'auto', vq:'1080', aq:'mp3', busy:false };
+  const settings = Object.assign({ api:DEFAULT_API, key:'', auth:'Api-Key' }, store.get('cs_settings',{}));
+  if(!settings.api) settings.api = DEFAULT_API;
+
+  const PLATFORMS = [
+    { n:'YouTube', re:/(youtube\.com|youtu\.be|music\.youtube\.com)/i, c:'#ff3b3b', i:'▶️' },
+    { n:'Facebook', re:/(facebook\.com|fb\.watch|fb\.com)/i, c:'#4c8dff', i:'📘' },
+    { n:'Instagram', re:/instagram\.com/i, c:'#ff4ecd', i:'📸' },
+    { n:'TikTok', re:/tiktok\.com/i, c:'#22d3ee', i:'🎵' },
+    { n:'Twitter / X', re:/(twitter\.com|x\.com)/i, c:'#cbd5e1', i:'✖️' },
+    { n:'Reddit', re:/(reddit\.com|redd\.it)/i, c:'#ff6a2b', i:'👽' },
+    { n:'Vimeo', re:/vimeo\.com/i, c:'#38bdf8', i:'🎞️' },
+    { n:'SoundCloud', re:/soundcloud\.com/i, c:'#ff7a1a', i:'☁️' },
+    { n:'Pinterest', re:/(pinterest\.|pin\.it)/i, c:'#ff3355', i:'📌' },
+    { n:'Twitch', re:/twitch\.tv/i, c:'#a970ff', i:'🎮' },
+    { n:'Dailymotion', re:/dailymotion\.com/i, c:'#3b82f6', i:'📺' },
+    { n:'Snapchat', re:/snapchat\.com/i, c:'#facc15', i:'👻' },
+    { n:'Bilibili', re:/bilibili\.com/i, c:'#38bdf8', i:'📡' },
+    { n:'Tumblr', re:/tumblr\.com/i, c:'#60a5fa', i:'📝' },
+  ];
+
+  // marquee
+  const mq = PLATFORMS.concat(PLATFORMS).map(p=>`<span class="glass rounded-full px-4 py-2 whitespace-nowrap flex items-center gap-2"><span>${p.i}</span>${p.n}</span>`).join('');
+  $('#marquee').innerHTML = mq;
+
+  // FAQ
+  const faqs = [
+    ['এটা কি সত্যিই যেকোনো সাইট থেকে কাজ করবে?','ডাউনলোড ইঞ্জিন (Cobalt API) যে সাইটগুলো সাপোর্ট করে — YouTube, Facebook, Instagram, TikTok, X, Reddit, Vimeo, SoundCloud ইত্যাদি — সেগুলোতে কাজ করবে। প্রাইভেট বা DRM-সুরক্ষিত ভিডিও নামানো যায় না।'],
+    ['Full HD (1080p) কিভাবে পাব?','কোয়ালিটি থেকে 1080p সিলেক্ট করুন। মূল ভিডিও যদি ওই মানের না হয়, তাহলে সর্বোচ্চ উপলব্ধ কোয়ালিটি পাবেন।'],
+    ['MP3 অডিও কিভাবে নামাব?','"অডিও" ফরম্যাট বেছে MP3 সিলেক্ট করে ডাউনলোড চাপুন।'],
+    ['“সার্ভার সেটিংস” কেন লাগছে?','ব্রাউজার নিরাপত্তার কারণে অন্য সাইটের ভিডিও সরাসরি নামাতে দেয় না। তাই একটি ব্যাকএন্ড দরকার। নিজের Cobalt সার্ভারের URL সেটিংসে দিলেই সব চালু হয়ে যাবে।'],
+    ['এটা কি বৈধ?','নিজের কনটেন্ট বা যেসব কনটেন্টে ডাউনলোডের অনুমতি/লাইসেন্স আছে সেগুলোর জন্য ব্যবহার করুন। কপিরাইট ও প্ল্যাটফর্মের শর্ত মানা আপনার দায়িত্ব।']
+  ];
+  $('#faqList').innerHTML = faqs.map(f=>`
+    <details class="glass rounded-2xl p-5 group">
+      <summary class="flex items-center justify-between gap-4 font-medium">${f[0]}
+        <svg class="chev transition shrink-0" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="m6 9 6 6 6-6"/></svg>
+      </summary>
+      <p class="text-slate-400 text-sm mt-3 leading-relaxed">${f[1]}</p>
+    </details>`).join('');
+  $('#yr').textContent = new Date().getFullYear();
+
+  // toast
+  function toast(msg, type='info'){
+    const colors = { info:'border-violet-400/40', ok:'border-emerald-400/50', err:'border-rose-400/50' };
+    const el = document.createElement('div');
+    el.className = `toast glass ${colors[type]} rounded-xl px-4 py-3 text-sm w-full shadow-xl`;
+    el.style.background = 'rgba(15,15,30,.92)';
+    el.textContent = msg;
+    $('#toasts').appendChild(el);
+    setTimeout(()=>{ el.style.transition='.3s'; el.style.opacity=0; setTimeout(()=>el.remove(),300); }, 3800);
+  }
+
+  // helpers
+  const input = $('#urlInput');
+  const detect = url => PLATFORMS.find(p=>p.re.test(url));
+  const isUrl = s => { try{ const u=new URL(s); return /^https?:$/.test(u.protocol); }catch{ return false; } };
+  const ytId = url => { const m = url.match(/(?:v=|youtu\.be\/|shorts\/|embed\/|live\/)([\w-]{11})/); return m?m[1]:null; };
+  const esc = s => String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const normalizeApi = u => { u=(u||'').trim(); if(!u) return ''; return u.endsWith('/')?u:u+'/'; };
+
+  function updateDetected(){
+    const v = input.value.trim();
+    $('#clearBtn').classList.toggle('hidden', !v);
+    $('#result').classList.add('hidden');
+    if(!isUrl(v)){ $('#detected').classList.add('hidden'); return; }
+    const p = detect(v);
+    let host = ''; try{ host = new URL(v).hostname.replace(/^www\./,''); }catch{}
+    $('#platName').textContent = p ? p.n : host;
+    $('#platDot').style.background = p ? p.c : '#34d399';
+    $('#platUrl').textContent = v;
+    const th = $('#thumb');
+    const id = p && p.n==='YouTube' ? ytId(v) : null;
+    if(id){ th.src = `https://i.ytimg.com/vi/${id}/mqdefault.jpg`; th.classList.remove('hidden'); } else { th.classList.add('hidden'); th.removeAttribute('src'); }
+    $('#detected').classList.remove('hidden');
+  }
+  input.addEventListener('input', updateDetected);
+  input.addEventListener('paste', ()=>setTimeout(updateDetected,0));
+  input.addEventListener('keydown', e=>{ if(e.key==='Enter') start(); });
+  $('#clearBtn').onclick = ()=>{ input.value=''; updateDetected(); input.focus(); };
+  $('#pasteBtn').onclick = async ()=>{
+    try{
+      const t = await navigator.clipboard.readText();
+      if(t){ input.value = t.trim(); updateDetected(); toast('লিংক পেস্ট হয়েছে','ok'); }
+    }catch{ toast('ক্লিপবোর্ড অ্যাক্সেস পাওয়া যায়নি — Ctrl+V দিয়ে পেস্ট করুন','err'); input.focus(); }
+  };
+
+  // options
+  function setActive(group, el){ group.forEach(b=>b.classList.remove('active')); el.classList.add('active'); }
+  $$('#modeGroup .chip').forEach(b=>b.onclick=()=>{
+    setActive($$('#modeGroup .chip'), b); state.mode = b.dataset.mode;
+    const audio = state.mode==='audio';
+    $('#videoQ').classList.toggle('hidden', audio);
+    $('#audioQ').classList.toggle('hidden', !audio);
+    $('#qualityLabel').textContent = audio ? 'অডিও ফরম্যাট' : 'কোয়ালিটি';
+  });
+  $$('#videoQ .chip').forEach(b=>b.onclick=()=>{ setActive($$('#videoQ .chip'), b); state.vq=b.dataset.q; });
+  $$('#audioQ .chip').forEach(b=>b.onclick=()=>{ setActive($$('#audioQ .chip'), b); state.aq=b.dataset.a; });
+
+  // settings modal
+  function refreshDot(){ $('#apiDot').className = 'w-2 h-2 rounded-full ' + (settings.api ? 'bg-emerald-400' : 'bg-amber-400'); }
+  function openSettings(){
+    $('#apiUrl').value = settings.api; $('#apiKey').value = settings.key; $('#authType').value = settings.auth;
+    $('#testMsg').classList.add('hidden'); $('#modal').classList.remove('hidden');
+  }
+  const closeSettings = ()=>$('#modal').classList.add('hidden');
+  $('#openSettings').onclick = openSettings;
+  $('#closeSettings').onclick = closeSettings;
+  $('#modal').addEventListener('click', e=>{ if(e.target.id==='modal') closeSettings(); });
+  document.addEventListener('keydown', e=>{ if(e.key==='Escape') closeSettings(); });
+  function readSettings(){ settings.api = normalizeApi($('#apiUrl').value); settings.key = $('#apiKey').value.trim(); settings.auth = $('#authType').value; }
+  $('#saveSettings').onclick = ()=>{ readSettings(); store.set('cs_settings', settings); refreshDot(); closeSettings(); toast('সেটিংস সেভ হয়েছে','ok'); };
+  $('#testSettings').onclick = async ()=>{
+    readSettings();
+    const m = $('#testMsg'); m.classList.remove('hidden'); m.className='text-sm mt-3 text-slate-300'; m.textContent='সংযোগ পরীক্ষা হচ্ছে…';
+    if(!settings.api){ m.className='text-sm mt-3 text-rose-400'; m.textContent='API URL দিন।'; return; }
+    try{
+      const r = await fetch(settings.api, { headers:{Accept:'application/json'} });
+      const j = await r.json();
+      if(j && (j.cobalt || j.git)){ m.className='text-sm mt-3 text-emerald-400'; m.textContent='✅ সংযোগ সফল — সার্ভার: ' + (j.cobalt?.url || settings.api) + (j.cobalt?.version?(' (v'+j.cobalt.version+')'):''); }
+      else { m.className='text-sm mt-3 text-amber-400'; m.textContent='সার্ভার সাড়া দিয়েছে, কিন্তু Cobalt বলে মনে হচ্ছে না।'; }
+    }catch(e){ m.className='text-sm mt-3 text-rose-400'; m.textContent='❌ সংযোগ ব্যর্থ। URL ও CORS সেটিং চেক করুন।'; }
+  };
+
+  // progress
+  let progTimer;
+  function progStart(text){
+    $('#progressWrap').classList.remove('hidden'); $('#progText').textContent=text;
+    let p=4; setProg(p); clearInterval(progTimer);
+    progTimer = setInterval(()=>{ p += (92-p)*0.07; setProg(p); }, 250);
+  }
+  function setProg(p){ $('#progBar').style.width=p+'%'; $('#progPct').textContent=Math.round(p)+'%'; }
+  function progEnd(){ clearInterval(progTimer); setProg(100); setTimeout(()=>$('#progressWrap').classList.add('hidden'),700); }
+  function progFail(){ clearInterval(progTimer); $('#progressWrap').classList.add('hidden'); }
+
+  function setBusy(b){
+    state.busy=b; const g=$('#goBtn'); g.disabled=b;
+    $('#goIcon').innerHTML = b ? '<div class="spinner"></div>' : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>';
+    $('#goText').textContent = b ? 'প্রসেস হচ্ছে…' : 'ডাউনলোড';
+  }
+
+  const ERRORS = {
+    'error.api.auth.jwt.missing':'এই সার্ভারে Authentication দরকার। সেটিংসে API Key দিন।',
+    'error.api.auth.key.missing':'এই সার্ভারে API Key দরকার। সেটিংসে দিন।',
+    'error.api.auth.key.invalid':'API Key সঠিক নয়।',
+    'error.api.content.video.unavailable':'ভিডিওটি পাওয়া যাচ্ছে না বা প্রাইভেট।',
+    'error.api.content.video.age':'ভিডিওটি বয়স-নিয়ন্ত্রিত, ডাউনলোড সম্ভব নয়।',
+    'error.api.content.video.private':'এটি প্রাইভেট ভিডিও।',
+    'error.api.content.video.region':'এই অঞ্চলে ভিডিওটি ব্লকড।',
+    'error.api.link.invalid':'লিংকটি সঠিক নয়।',
+    'error.api.link.unsupported':'এই সাইট সাপোর্টেড নয়।',
+    'error.api.fetch.empty':'কোনো মিডিয়া পাওয়া যায়নি।',
+    'error.api.fetch.fail':'কনটেন্ট আনতে ব্যর্থ। একটু পরে আবার চেষ্টা করুন।',
+    'error.api.youtube.login':'YouTube-এর লগইন যাচাই দরকার হয়েছে, সার্ভার এই মুহূর্তে ডাউনলোড করতে পারছে না।',
+    'error.api.rate_exceeded':'অনেক বেশি রিকোয়েস্ট — কিছুক্ষণ পর চেষ্টা করুন।'
+  };
+
+  function triggerDownload(url, filename){
+    const a = document.createElement('a');
+    a.href = url; if(filename) a.download = filename; a.rel='noopener'; a.target='_blank';
+    document.body.appendChild(a); a.click(); a.remove();
+  }
+
+  function showResult(html){ const r=$('#result'); r.innerHTML=html; r.classList.remove('hidden'); }
+
+  async function start(){
+    if(state.busy) return;
+    const url = input.value.trim();
+    if(!url){ toast('প্রথমে একটি লিংক দিন','err'); input.focus(); return; }
+    if(!isUrl(url)){ toast('লিংকটি সঠিক নয় (https:// দিয়ে শুরু হতে হবে)','err'); return; }
+    if(!settings.api){ toast('আগে সেটিংসে ডাউনলোড সার্ভারের URL দিন','err'); openSettings(); return; }
+
+    setBusy(true); $('#result').classList.add('hidden');
+    progStart('সার্ভারে সংযোগ হচ্ছে…');
+    const body = { url, videoQuality: state.vq, audioFormat: state.aq, downloadMode: state.mode, filenameStyle:'pretty', youtubeVideoCodec:'h264', alwaysProxy:false };
+    const headers = { 'Accept':'application/json', 'Content-Type':'application/json' };
+    if(settings.key) headers['Authorization'] = settings.auth + ' ' + settings.key;
+
+    try{
+      const res = await fetch(settings.api, { method:'POST', headers, body:JSON.stringify(body) });
+      let data; try{ data = await res.json(); }catch{ throw new Error('সার্ভার থেকে সঠিক উত্তর আসেনি (HTTP '+res.status+')'); }
+
+      if(data.status==='error'){
+        const code = data.error?.code || '';
+        throw new Error(ERRORS[code] || ('ত্রুটি: ' + (code || 'অজানা')));
+      }
+      if(data.status==='tunnel' || data.status==='redirect' || data.status==='stream'){
+        progEnd();
+        const name = data.filename || 'download';
+        triggerDownload(data.url, name);
+        addHistory({ url, name, link:data.url, plat:(detect(url)||{}).n || 'Web', mode:state.mode, t:Date.now() });
+        showResult(`
+          <div class="bg-emerald-500/10 border border-emerald-400/30 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center gap-3">
+            <div class="flex items-center gap-3 min-w-0 flex-1">
+              <div class="w-11 h-11 rounded-xl bg-emerald-500/20 grid place-items-center text-xl shrink-0">✅</div>
+              <div class="min-w-0"><div class="font-semibold">ডাউনলোড শুরু হয়েছে!</div><div class="text-xs text-slate-400 truncate">${esc(name)}</div></div>
+            </div>
+            <a href="${esc(data.url)}" download="${esc(name)}" target="_blank" rel="noopener" class="btn-main rounded-xl px-5 py-2.5 text-sm font-semibold text-center">আবার ডাউনলোড</a>
+          </div>`);
+        toast('ডাউনলোড শুরু হয়েছে 🎉','ok');
+      } else if(data.status==='picker'){
+        progEnd();
+        const items = (data.picker||[]).map((p,i)=>`
+          <a href="${esc(p.url)}" target="_blank" rel="noopener" download class="group relative rounded-xl overflow-hidden bg-black/40 border border-white/10 hover:border-violet-400/60 transition block">
+            ${p.thumb?`<img src="${esc(p.thumb)}" class="w-full aspect-video object-cover" loading="lazy" alt="">`:`<div class="w-full aspect-video grid place-items-center text-3xl bg-white/5">${p.type==='video'?'🎬':p.type==='photo'?'🖼️':'🎞️'}</div>`}
+            <div class="absolute inset-x-0 bottom-0 p-2 bg-gradient-to-t from-black/90 to-transparent text-xs flex items-center justify-between"><span>${p.type==='video'?'ভিডিও':p.type==='photo'?'ছবি':'GIF'} ${i+1}</span><span>⬇</span></div>
+          </a>`).join('');
+        const audio = data.audio ? `<a href="${esc(data.audio)}" target="_blank" rel="noopener" download class="btn-main rounded-xl px-5 py-2.5 text-sm font-semibold inline-block mt-3">🎧 অডিও ডাউনলোড</a>` : '';
+        showResult(`<div class="bg-white/5 border border-white/10 rounded-2xl p-4"><div class="font-semibold mb-3">একাধিক মিডিয়া পাওয়া গেছে — যেটা চান সেটায় ক্লিক করুন</div><div class="grid grid-cols-2 sm:grid-cols-3 gap-3">${items}</div>${audio}</div>`);
+        toast('একাধিক আইটেম পাওয়া গেছে','ok');
+      } else if(data.status==='local-processing'){
+        throw new Error('এই লিংকে লোকাল-প্রসেসিং দরকার, যা এই সংস্করণে সাপোর্টেড নয়। অন্য কোয়ালিটি বা ফরম্যাট চেষ্টা করুন।');
+      } else {
+        throw new Error('অজানা সার্ভার উত্তর।');
+      }
+    }catch(err){
+      progFail();
+      let msg = err.message || 'কিছু সমস্যা হয়েছে';
+      if(err instanceof TypeError) msg = 'সার্ভারে সংযোগ ব্যর্থ। API URL ঠিক আছে কিনা এবং সার্ভারে CORS চালু আছে কিনা দেখুন।';
+      showResult(`<div class="bg-rose-500/10 border border-rose-400/30 rounded-2xl p-4 flex gap-3 items-start"><div class="text-xl">⚠️</div><div><div class="font-semibold">ডাউনলোড করা যায়নি</div><div class="text-sm text-slate-300 mt-1">${esc(msg)}</div></div></div>`);
+      toast('ব্যর্থ হয়েছে','err');
+    }finally{ setBusy(false); }
+  }
+  $('#goBtn').onclick = start;
+
+  // history
+  function getHistory(){ return store.get('cs_history', []); }
+  function addHistory(item){
+    const h = getHistory().filter(x=>x.url!==item.url || x.mode!==item.mode);
+    h.unshift(item); store.set('cs_history', h.slice(0,10)); renderHistory();
+  }
+  function renderHistory(){
+    const h = getHistory(); const sec=$('#historySec');
+    sec.classList.toggle('hidden', !h.length);
+    $('#historyList').innerHTML = h.map((x,i)=>`
+      <div class="glass rounded-xl p-3 flex items-center gap-3">
+        <div class="w-10 h-10 rounded-lg bg-white/5 grid place-items-center shrink-0">${x.mode==='audio'?'🎧':'🎬'}</div>
+        <div class="min-w-0 flex-1">
+          <div class="text-sm font-medium truncate">${esc(x.name||x.url)}</div>
+          <div class="text-xs text-slate-500 truncate">${esc(x.plat)} • ${new Date(x.t).toLocaleString('bn-BD')}</div>
+        </div>
+        <button data-reuse="${i}" class="text-xs px-3 py-2 rounded-lg bg-white/10 hover:bg-white/20 transition">আবার</button>
+      </div>`).join('');
+    $$('[data-reuse]').forEach(b=>b.onclick=()=>{ const it=getHistory()[b.dataset.reuse]; input.value=it.url; updateDetected(); window.scrollTo({top:0,behavior:'smooth'}); input.focus(); });
+  }
+  $('#clearHistory').onclick = ()=>{ store.set('cs_history',[]); renderHistory(); };
+
+  // auto-suggest clipboard link on focus
+  let suggested = false;
+  window.addEventListener('focus', async ()=>{
+    if(suggested || input.value) return;
+    try{
+      const t = (await navigator.clipboard.readText()||'').trim();
+      if(isUrl(t) && detect(t)){ suggested = true; input.value=t; updateDetected(); toast('ক্লিপবোর্ড থেকে লিংক পাওয়া গেছে','info'); }
+    }catch{}
+  });
+
+  refreshDot(); renderHistory();
+  // URL param: ?url=...
+  const q = new URLSearchParams(location.search).get('url');
+  if(q){ input.value=q; updateDetected(); }
+})();
+</script>
+</body>
+</html>

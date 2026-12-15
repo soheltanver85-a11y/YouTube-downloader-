@@ -46,6 +46,7 @@
   details[open] .chev{ transform:rotate(180deg) }
   .marquee{ display:flex; gap:14px; width:max-content; animation:marq 30s linear infinite; }
   @keyframes marq{ to{ transform:translateX(-50%) } }
+  .dl-frame-wrap{ position:relative; width:100%; overflow:hidden; border-radius:16px; background:#0b0b18; border:1px solid rgba(255,255,255,.12); }
 </style>
 </head>
 <body class="min-h-screen relative">
@@ -82,13 +83,13 @@
   <section class="max-w-4xl mx-auto px-5 pt-8 md:pt-14 pb-10 text-center">
     <div class="fade-up inline-flex items-center gap-2 glass rounded-full px-4 py-1.5 text-xs md:text-sm text-slate-300 mb-6">
       <span class="relative flex h-2 w-2"><span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span><span class="relative inline-flex rounded-full h-2 w-2 bg-emerald-400"></span></span>
-      ফ্রি • রেডি টু ইউজ • Full HD পর্যন্ত
+      ফ্রি • ইন-অ্যাপ ডাউনলোড ইঞ্জিন • Full HD ও MP3
     </div>
     <h1 class="fade-up text-4xl sm:text-5xl md:text-6xl font-bold leading-[1.2] tracking-tight" style="animation-delay:.08s">
       যেকোনো সাইট থেকে <br class="hidden sm:block"><span class="grad-text">এক ক্লিকে ডাউনলোড</span>
     </h1>
     <p class="fade-up mt-5 text-slate-400 text-base md:text-lg max-w-2xl mx-auto" style="animation-delay:.16s">
-      লিংক পেস্ট করুন, কোয়ালিটি বেছে নিন আর ডাউনলোড চাপুন। YouTube, Facebook, Instagram, TikTok, Twitter(X) সহ শত শত সাইটের ভিডিও ও অডিও।
+      লিংক পেস্ট করুন, কোয়ালিটি বেছে নিন আর ডাউনলোড চাপুন। অ্যাপের ভেতরেই সরাসরি ডাউনলোড বাটন তৈরি হয়ে ফাইল সেভ হবে।
     </p>
 
     <!-- DOWNLOADER CARD -->
@@ -178,15 +179,15 @@
   <section id="features" class="max-w-6xl mx-auto px-5 py-16">
     <div class="text-center mb-12">
       <h2 class="text-3xl md:text-4xl font-bold">কেন <span class="grad-text">ClickSave</span>?</h2>
-      <p class="text-slate-400 mt-3">দ্রুত, সহজ, ঝামেলাহীন — মাল্টি-ইঞ্জিন ব্যাকআপ সহ।</p>
+      <p class="text-slate-400 mt-3">ইন-অ্যাপ ডাইরেক্ট ডাউনলোড প্যানেল ও স্মার্ট ইঞ্জিন।</p>
     </div>
     <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-5">
-      <div class="glass rounded-2xl p-6 hover:-translate-y-1 transition duration-300"><div class="text-3xl mb-3">⚡</div><h3 class="font-semibold text-lg mb-1">অটো ইঞ্জিন ফেইলওভার</h3><p class="text-slate-400 text-sm leading-relaxed">এক সার্ভার ব্যস্ত থাকলে বা YouTube ব্লক করলে স্বয়ংক্রিয়ভাবে ব্যাকআপ ইঞ্জিন দিয়ে ডাউনলোড হবে।</p></div>
-      <div class="glass rounded-2xl p-6 hover:-translate-y-1 transition duration-300"><div class="text-3xl mb-3">🎞️</div><h3 class="font-semibold text-lg mb-1">Full HD ও 4K</h3><p class="text-slate-400 text-sm leading-relaxed">1080p, 2K ও 4K পর্যন্ত — ভিডিওতে যা আছে তার সর্বোচ্চ কোয়ালিটি।</p></div>
-      <div class="glass rounded-2xl p-6 hover:-translate-y-1 transition duration-300"><div class="text-3xl mb-3">🎧</div><h3 class="font-semibold text-lg mb-1">অডিও / MP3</h3><p class="text-slate-400 text-sm leading-relaxed">MP3, OGG, OPUS, WAV — যেকোনো ভিডিও থেকে শুধু গান বা অডিও।</p></div>
-      <div class="glass rounded-2xl p-6 hover:-translate-y-1 transition duration-300"><div class="text-3xl mb-3">🌐</div><h3 class="font-semibold text-lg mb-1">শত শত সাইট</h3><p class="text-slate-400 text-sm leading-relaxed">YouTube, Facebook, Instagram, TikTok, X, Reddit, Vimeo, SoundCloud ও আরও অনেক।</p></div>
+      <div class="glass rounded-2xl p-6 hover:-translate-y-1 transition duration-300"><div class="text-3xl mb-3">⚡</div><h3 class="font-semibold text-lg mb-1">ইন-অ্যাপ ডাউনলোড প্যানেল</h3><p class="text-slate-400 text-sm leading-relaxed">বাইরের ওয়েবসাইটে না গিয়ে অ্যাপের ভেতরেই সরাসরি MP4 এবং MP3 ডাউনলোড বাটন তৈরি হয়।</p></div>
+      <div class="glass rounded-2xl p-6 hover:-translate-y-1 transition duration-300"><div class="text-3xl mb-3">🎞️</div><h3 class="font-semibold text-lg mb-1">Full HD ও 4K</h3><p class="text-slate-400 text-sm leading-relaxed">1080p, 720p, 480p ও 360p — আপনার পছন্দের রেজোলিউশন বেছে নিন।</p></div>
+      <div class="glass rounded-2xl p-6 hover:-translate-y-1 transition duration-300"><div class="text-3xl mb-3">🎧</div><h3 class="font-semibold text-lg mb-1">অডিও / MP3</h3><p class="text-slate-400 text-sm leading-relaxed">যেকোনো ভিডিও থেকে সরাসরি MP3 অডিও ফাইল নামান এক ক্লিকে।</p></div>
+      <div class="glass rounded-2xl p-6 hover:-translate-y-1 transition duration-300"><div class="text-3xl mb-3">🌐</div><h3 class="font-semibold text-lg mb-1">শত শত সাইট</h3><p class="text-slate-400 text-sm leading-relaxed">YouTube, Facebook, Instagram, TikTok, X, Reddit, Vimeo ও SoundCloud সাপোর্টেড।</p></div>
       <div class="glass rounded-2xl p-6 hover:-translate-y-1 transition duration-300"><div class="text-3xl mb-3">🔒</div><h3 class="font-semibold text-lg mb-1">প্রাইভেসি</h3><p class="text-slate-400 text-sm leading-relaxed">কোনো লগইন নেই। ইতিহাস শুধু আপনার ব্রাউজারেই সেভ থাকে।</p></div>
-      <div class="glass rounded-2xl p-6 hover:-translate-y-1 transition duration-300"><div class="text-3xl mb-3">📱</div><h3 class="font-semibold text-lg mb-1">সব ডিভাইসে</h3><p class="text-slate-400 text-sm leading-relaxed">মোবাইল, ট্যাবলেট বা পিসি — সব স্ক্রিনে পারফেক্ট রেসপন্সিভ।</p></div>
+      <div class="glass rounded-2xl p-6 hover:-translate-y-1 transition duration-300"><div class="text-3xl mb-3">📱</div><h3 class="font-semibold text-lg mb-1">মোবাইল ফ্রেন্ডলি</h3><p class="text-slate-400 text-sm leading-relaxed">অ্যান্ড্রয়েড অ্যাপ (APK) ও মোবাইল ব্রাউজারে স্মুথ কাজ করার জন্য অপ্টিমাইজড।</p></div>
     </div>
   </section>
 
@@ -195,8 +196,8 @@
     <h2 class="text-3xl md:text-4xl font-bold text-center mb-12">মাত্র <span class="grad-text">৩ ধাপে</span></h2>
     <div class="grid md:grid-cols-3 gap-5">
       <div class="glass rounded-2xl p-7 text-center"><div class="w-12 h-12 mx-auto rounded-full grad-bg grid place-items-center font-bold text-lg mb-4">১</div><h3 class="font-semibold mb-1">লিংক কপি করুন</h3><p class="text-sm text-slate-400">যেকোনো ভিডিও বা অডিওর লিংক কপি করুন।</p></div>
-      <div class="glass rounded-2xl p-7 text-center"><div class="w-12 h-12 mx-auto rounded-full grad-bg grid place-items-center font-bold text-lg mb-4">২</div><h3 class="font-semibold mb-1">পেস্ট করুন</h3><p class="text-sm text-slate-400">বক্সে পেস্ট করুন ও কোয়ালিটি বেছে নিন।</p></div>
-      <div class="glass rounded-2xl p-7 text-center"><div class="w-12 h-12 mx-auto rounded-full grad-bg grid place-items-center font-bold text-lg mb-4">৩</div><h3 class="font-semibold mb-1">ডাউনলোড চাপুন</h3><p class="text-sm text-slate-400">ফাইল সরাসরি আপনার ডিভাইসে সেভ হবে।</p></div>
+      <div class="glass rounded-2xl p-7 text-center"><div class="w-12 h-12 mx-auto rounded-full grad-bg grid place-items-center font-bold text-lg mb-4">২</div><h3 class="font-semibold mb-1">পেস্ট করুন</h3><p class="text-sm text-slate-400">বক্সে পেস্ট করুন ও ডাউনলোড বাটন চাপুন।</p></div>
+      <div class="glass rounded-2xl p-7 text-center"><div class="w-12 h-12 mx-auto rounded-full grad-bg grid place-items-center font-bold text-lg mb-4">৩</div><h3 class="font-semibold mb-1">ফাইল সেভ করুন</h3><p class="text-sm text-slate-400">নিচে তৈরি হওয়া ডাউনলোড বাটনে চাপ দিলেই ফাইল সেভ হবে।</p></div>
     </div>
   </section>
 
@@ -222,12 +223,12 @@
       <button id="closeSettings" class="w-9 h-9 rounded-lg hover:bg-white/10">✕</button>
     </div>
     <p class="text-sm text-slate-400 leading-relaxed mb-4">
-      অ্যাপটিতে বিল্ট-ইন অটো ইঞ্জিন যুক্ত করা হয়েছে যাতে কোনো সেটআপ ছাড়াই YouTube সহ অন্যান্য সাইট কাজ করে। তবে আপনার নিজস্ব <b class="text-slate-200">Cobalt API সার্ভার</b> থাকলে নিচে যোগ করতে পারেন।
+      ডিফল্টভাবে <b class="text-slate-200">ইন-অ্যাপ ডাইরেক্ট ডাউনলোড প্যানেল</b> চালু আছে, যা কোনো সার্ভার সেটআপ ছাড়াই YouTube ভিডিও এবং MP3 ডাউনলোড করতে পারে। নিজস্ব Cobalt API সার্ভার থাকলে নিচে পরিবর্তন করতে পারেন।
     </p>
-    <label class="text-xs uppercase tracking-wider text-slate-500 font-semibold">ইঞ্জিন মোড</label>
+    <label class="text-xs uppercase tracking-wider text-slate-500 font-semibold">ডাউনলোড মোড</label>
     <select id="engineMode" class="w-full mt-1.5 mb-4 bg-black/40 border border-white/10 rounded-xl px-4 py-3 text-sm">
-      <option value="auto">অটো (বিল্ট-ইন স্মার্ট ইঞ্জিন + ব্যাকআপ)</option>
-      <option value="custom">কাস্টম Cobalt সার্ভার (নিচে URL দিন)</option>
+      <option value="inapp">ইন-অ্যাপ ডাইরেক্ট প্যানেল (সবচেয়ে নির্ভরযোগ্য)</option>
+      <option value="custom">কাস্টম Cobalt API সার্ভার</option>
     </select>
     <div id="customFields" class="hidden">
       <label class="text-xs uppercase tracking-wider text-slate-500 font-semibold">কাস্টম API URL</label>
@@ -242,9 +243,7 @@
     </div>
     <div class="flex gap-3 mt-2">
       <button id="saveSettings" class="btn-main flex-1 rounded-xl py-3 font-semibold">সেভ করুন</button>
-      <button id="testSettings" class="glass flex-1 rounded-xl py-3 font-medium hover:bg-white/10">টেস্ট</button>
     </div>
-    <p id="testMsg" class="text-sm mt-3 hidden"></p>
   </div>
 </div>
 
@@ -260,22 +259,8 @@
     set:(k,v)=>{ try{ localStorage.setItem(k,JSON.stringify(v)); }catch{} }
   };
 
-  // বিল্ট-ইন পাবলিক Cobalt ইনস্ট্যান্স লিস্ট (অটো ফেইলওভার)
-  const PUBLIC_COBALT_NODES = [
-    "https://cobalt-api.meowing.de/",
-    "https://cobalt-backend.canine.tools/",
-    "https://capi.3kh0.net/",
-    "https://cobalt.alpha.wolfy.love/"
-  ];
-
-  // CORS প্রক্সি লিস্ট (যদি সরাসরি ফেচ ব্লক হয়)
-  const CORS_PROXIES = [
-    u => "https://corsproxy.io/?" + encodeURIComponent(u),
-    u => "https://api.allorigins.win/raw?url=" + encodeURIComponent(u)
-  ];
-
   const state = { mode:'auto', vq:'1080', aq:'mp3', busy:false };
-  const settings = Object.assign({ engine:'auto', api:'', key:'', auth:'Api-Key' }, store.get('cs_settings_v2',{}));
+  const settings = Object.assign({ engine:'inapp', api:'', key:'', auth:'Api-Key' }, store.get('cs_settings_v3',{}));
 
   const PLATFORMS = [
     { n:'YouTube', re:/(youtube\.com|youtu\.be|music\.youtube\.com)/i, c:'#ff3b3b', i:'▶️' },
@@ -298,11 +283,10 @@
   $('#marquee').innerHTML = mq;
 
   const faqs = [
-    ['আগে কেন ডাউনলোড হচ্ছিল না?','আগের ভার্সনে কোনো ডিফল্ট সার্ভার (API URL) সেট করা ছিল না এবং YouTube-এর বট প্রোটেকশন এড়ানোর জন্য কোনো ব্যাকআপ ইঞ্জিন ছিল না। এখন বিল্ট-ইন অটো ইঞ্জিন ও মাল্টি-সার্ভার ব্যাকআপ যোগ করা হয়েছে।'],
-    ['YouTube ভিডিও কিভাবে ডাউনলোড করব?','YouTube ভিডিও বা Shorts-এর লিংক কপি করে এখানে পেস্ট করুন, কোয়ালিটি (1080p/720p বা MP3) সিলেক্ট করে ডাউনলোড চাপুন।'],
-    ['Full HD (1080p) কিভাবে পাব?','কোয়ালিটি থেকে 1080p সিলেক্ট করুন। মূল ভিডিও যদি ওই মানের না হয়, তাহলে সর্বোচ্চ উপলব্ধ কোয়ালিটি পাবেন।'],
-    ['MP3 অডিও কিভাবে নামাব?','"অডিও" ফরম্যাট বেছে MP3 সিলেক্ট করে ডাউনলোড চাপুন।'],
-    ['নিজস্ব সার্ভার ব্যবহার করতে চাইলে কি করব?','উপরে ডানপাশে "সেটিংস" বাটনে ক্লিক করে "কাস্টম Cobalt সার্ভার" বেছে নিয়ে আপনার সার্ভারের URL দিতে পারবেন।']
+    ['কিভাবে ডাউনলোড কাজ করে?','লিংক পেস্ট করে ডাউনলোড বাটনে চাপ দিলে অ্যাপের ভেতরেই সরাসরি একটি ডাউনলোড কার্ড লোড হবে। সেখান থেকে পছন্দের কোয়ালিটি (1080p, 720p, 360p বা MP3) সিলেক্ট করলেই ফাইল ফোনে সেভ হতে শুরু করবে।'],
+    ['ইঞ্জিন পরিবর্তন করা যাবে?','হ্যাঁ, যদি কোনো কারণে ইঞ্জিন ১ লোড হতে দেরি হয়, তবে কার্ডের ওপরে থাকা ইঞ্জিন ২ বা ইঞ্জিন ৩ বাটনে ক্লিক করে তাৎক্ষণিক পরিবর্তন করতে পারবেন।'],
+    ['MP3 অডিও কিভাবে নামাব?','উপরে "অডিও" সিলেক্ট করে ডাউনলোড চাপুন, অ্যাপের ভেতরেই সরাসরি MP3 অডিও বাটন তৈরি হবে।'],
+    ['নিজস্ব সার্ভার থাকলে কি ব্যবহার করা যাবে?','হ্যাঁ, উপরে ডানপাশে "সেটিংস" থেকে কাস্টম Cobalt API সার্ভার যোগ করার সুবিধাও রাখা হয়েছে।']
   ];
   $('#faqList').innerHTML = faqs.map(f=>`
     <details class="glass rounded-2xl p-5 group">
@@ -320,7 +304,7 @@
     el.style.background = 'rgba(15,15,30,.92)';
     el.textContent = msg;
     $('#toasts').appendChild(el);
-    setTimeout(()=>{ el.style.transition='.3s'; el.style.opacity=0; setTimeout(()=>el.remove(),300); }, 3800);
+    setTimeout(()=>{ el.style.transition='.3s'; el.style.opacity=0; setTimeout(()=>el.remove(),300); }, 3500);
   }
 
   const input = $('#urlInput');
@@ -398,17 +382,12 @@
   }
   $('#engineMode').addEventListener('change', toggleCustomFields);
 
-  function refreshDot(){
-    const ok = settings.engine === 'auto' || !!settings.api;
-    $('#apiDot').className = 'w-2 h-2 rounded-full ' + (ok ? 'bg-emerald-400' : 'bg-amber-400');
-  }
   function openSettings(){
-    $('#engineMode').value = settings.engine || 'auto';
+    $('#engineMode').value = settings.engine || 'inapp';
     $('#apiUrl').value = settings.api;
     $('#apiKey').value = settings.key;
     $('#authType').value = settings.auth;
     toggleCustomFields();
-    $('#testMsg').classList.add('hidden');
     $('#modal').classList.remove('hidden');
   }
   const closeSettings = ()=>$('#modal').classList.add('hidden');
@@ -422,285 +401,150 @@
     settings.key = $('#apiKey').value.trim();
     settings.auth = $('#authType').value;
   }
-  $('#saveSettings').onclick = ()=>{ readSettings(); store.set('cs_settings_v2', settings); refreshDot(); closeSettings(); toast('সেটিংস সেভ হয়েছে','ok'); };
-  $('#testSettings').onclick = async ()=>{
-    readSettings();
-    const m = $('#testMsg'); m.classList.remove('hidden'); m.className='text-sm mt-3 text-slate-300'; m.textContent='ইঞ্জিন পরীক্ষা হচ্ছে…';
-    if(settings.engine === 'custom'){
-      if(!settings.api){ m.className='text-sm mt-3 text-rose-400'; m.textContent='কাস্টম API URL দিন।'; return; }
-      try{
-        const r = await fetch(settings.api, { headers:{Accept:'application/json'} });
-        const j = await r.json();
-        if(j && (j.cobalt || j.git)){ m.className='text-sm mt-3 text-emerald-400'; m.textContent='✅ সংযোগ সফল — সার্ভার: ' + (j.cobalt?.url || settings.api); }
-        else { m.className='text-sm mt-3 text-amber-400'; m.textContent='সার্ভার সাড়া দিয়েছে, কিন্তু Cobalt বলে মনে হচ্ছে না।'; }
-      }catch(e){ m.className='text-sm mt-3 text-rose-400'; m.textContent='❌ কাস্টম সার্ভারে সংযোগ ব্যর্থ।'; }
-    } else {
-      m.className='text-sm mt-3 text-emerald-400';
-      m.textContent='✅ অটো ইঞ্জিন সক্রিয় আছে (মাল্টি-সার্ভার + YouTube ব্যাকআপ রেডি)।';
-    }
-  };
-
-  let progTimer;
-  function progStart(text){
-    $('#progressWrap').classList.remove('hidden'); $('#progText').textContent=text;
-    let p=5; setProg(p); clearInterval(progTimer);
-    progTimer = setInterval(()=>{ p += (92-p)*0.06; setProg(p); }, 280);
-  }
-  function setProg(p){ $('#progBar').style.width=p+'%'; $('#progPct').textContent=Math.round(p)+'%'; }
-  function progEnd(){ clearInterval(progTimer); setProg(100); setTimeout(()=>$('#progressWrap').classList.add('hidden'),700); }
-  function progFail(){ clearInterval(progTimer); $('#progressWrap').classList.add('hidden'); }
-
-  function setBusy(b){
-    state.busy=b; const g=$('#goBtn'); g.disabled=b;
-    $('#goIcon').innerHTML = b ? '<div class="spinner"></div>' : '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>';
-    $('#goText').textContent = b ? 'প্রসেস হচ্ছে…' : 'ডাউনলোড';
-  }
-
-  function triggerDownload(url, filename){
-    const a = document.createElement('a');
-    a.href = url;
-    if(filename) a.download = filename;
-    a.rel = 'noopener noreferrer';
-    a.target = '_blank';
-    document.body.appendChild(a);
-    a.click();
-    a.remove();
-  }
+  $('#saveSettings').onclick = ()=>{ readSettings(); store.set('cs_settings_v3', settings); closeSettings(); toast('সেটিংস সেভ হয়েছে','ok'); };
 
   function showResult(html){ const r=$('#result'); r.innerHTML=html; r.classList.remove('hidden'); }
 
-  // Fetch with timeout helper
-  async function fetchWithTimeout(resource, options = {}, timeout = 12000) {
-    const controller = new AbortController();
-    const id = setTimeout(() => controller.abort(), timeout);
-    try {
-      const response = await fetch(resource, { ...options, signal: controller.signal });
-      clearTimeout(id);
-      return response;
-    } catch (e) {
-      clearTimeout(id);
-      throw e;
-    }
-  }
+  // Embeddable Download Engines (Loads directly inside the app)
+  function getEmbedEngines(cleanUrl, videoId) {
+    const fmt = state.mode === 'audio'
+      ? (state.aq === 'wav' ? 'wav' : state.aq === 'ogg' ? 'ogg' : 'mp3')
+      : (state.vq === '2160' ? '4k' : state.vq === '1440' ? '1440' : state.vq === '1080' ? '1080' : '720');
 
-  // Engine 1: Cobalt API Query (tries custom or public nodes)
-  async function tryCobaltEngine(targetUrl, nodes, customHeaders = {}) {
-    const body = {
-      url: targetUrl,
-      videoQuality: state.vq,
-      audioFormat: state.aq,
-      downloadMode: state.mode,
-      filenameStyle: 'pretty',
-      youtubeVideoCodec: 'h264',
-      alwaysProxy: false
-    };
-    const headers = Object.assign({ 'Accept': 'application/json', 'Content-Type': 'application/json' }, customHeaders);
-
-    for (let i = 0; i < nodes.length; i++) {
-      const api = nodes[i];
-      try {
-        $('#progText').textContent = `সার্ভার ${i+1} চেক হচ্ছে…`;
-        const res = await fetchWithTimeout(api, { method: 'POST', headers, body: JSON.stringify(body) }, 11000);
-        if (!res.ok) continue;
-        const data = await res.json();
-        if (data && (data.status === 'tunnel' || data.status === 'redirect' || data.status === 'stream' || data.status === 'picker')) {
-          return data;
-        }
-      } catch (e) {
-        // Try next node
+    const engines = [
+      {
+        name: 'ইঞ্জিন ১ (Full HD / MP3)',
+        src: `https://loader.to/api/button/?url=${encodeURIComponent(cleanUrl)}&f=${fmt}&color=7c5cff`,
+        height: 110
+      },
+      {
+        name: 'ইঞ্জিন ২ (মাল্টি কোয়ালিটি)',
+        src: `https://loader.to/api/card2/?url=${encodeURIComponent(cleanUrl)}&css=1`,
+        height: 290
       }
-    }
-    return null;
-  }
-
-  // Engine 2: Loader.to / SaveNow API (Specifically reliable for YouTube)
-  async function tryLoaderEngine(targetUrl) {
-    $('#progText').textContent = 'YouTube স্মার্ট ইঞ্জিনে সংযোগ হচ্ছে…';
-    const formatMap = {
-      '2160': '4k',
-      '1440': '1440',
-      '1080': '1080',
-      '720': '720'
-    };
-    const fmt = state.mode === 'audio' ? (state.aq === 'wav' ? 'wav' : state.aq === 'ogg' ? 'ogg' : 'mp3') : (formatMap[state.vq] || '720');
-    const initUrl = `https://p.savenow.to/ajax/download.php?copyright=0&format=${fmt}&url=${encodeURIComponent(targetUrl)}&api=dfcb6d76f2f6a9894gjkege8a4ab232222`;
-
-    try {
-      let res = await fetchWithTimeout(initUrl, {}, 12000);
-      let initData = await res.json();
-      if (!initData || !initData.success || !initData.id) return null;
-
-      const taskId = initData.id;
-      const title = initData.title || 'YouTube_Video';
-      const progressUrl = `https://p.savenow.to/api/progress?id=${taskId}`;
-
-      // Poll up to 14 times (~21 seconds)
-      for (let attempt = 0; attempt < 14; attempt++) {
-        await new Promise(r => setTimeout(r, 1500));
-        $('#progText').textContent = `ভিডিও প্রস্তুত হচ্ছে (${Math.min(95, 25 + attempt * 5)}%)…`;
-        const pRes = await fetchWithTimeout(progressUrl, {}, 8000);
-        const pData = await pRes.json();
-        if (pData && pData.download_url) {
-          const ext = state.mode === 'audio' ? state.aq : 'mp4';
-          const cleanName = title.replace(/[\/:*?"<>|]/g, '').trim() + '.' + ext;
-          return {
-            status: 'redirect',
-            url: pData.download_url,
-            filename: cleanName
-          };
-        }
-        if (pData && pData.text && /error|fail/i.test(pData.text)) {
-          break;
-        }
-      }
-    } catch (e) {
-      return null;
-    }
-    return null;
-  }
-
-  // Engine 3: Piped API Fallback for YouTube (Direct Stream Links)
-  async function tryPipedYouTubeEngine(videoId) {
-    $('#progText').textContent = 'ডাইরেক্ট স্ট্রিম ইঞ্জিন চেক হচ্ছে…';
-    const pipedInstances = [
-      "https://pipedapi.kavin.rocks",
-      "https://pipedapi.tokhmi.xyz",
-      "https://pipedapi.moomoo.me"
     ];
 
-    for (const host of pipedInstances) {
-      try {
-        const res = await fetchWithTimeout(`${host}/streams/${videoId}`, {}, 9000);
-        if (!res.ok) continue;
-        const data = await res.json();
-        if (!data || (!data.videoStreams && !data.audioStreams)) continue;
-
-        const title = (data.title || 'YouTube_Video').replace(/[\/:*?"<>|]/g, '').trim();
-
-        if (state.mode === 'audio') {
-          const audios = (data.audioStreams || []).filter(a => a.url).sort((a, b) => (b.bitrate || 0) - (a.bitrate || 0));
-          if (audios.length) {
-            return {
-              status: 'redirect',
-              url: audios[0].url,
-              filename: `${title}.m4a`
-            };
-          }
-        } else {
-          // Prefer combined video+audio stream (videoOnly === false) for direct browser download
-          const muxed = (data.videoStreams || []).filter(v => v.url && !v.videoOnly);
-          if (muxed.length) {
-            muxed.sort((a, b) => parseInt(b.quality || 0) - parseInt(a.quality || 0));
-            const targetQ = parseInt(state.vq);
-            const best = muxed.find(v => parseInt(v.quality || 0) <= targetQ) || muxed[0];
-            return {
-              status: 'redirect',
-              url: best.url,
-              filename: `${title}_${best.quality || 'HD'}.mp4`
-            };
-          }
-        }
-      } catch (e) {
-        // try next
-      }
+    if (videoId) {
+      const type = state.mode === 'audio' ? 'mp3' : 'videos';
+      engines.push({
+        name: 'ইঞ্জিন ৩ (ফাস্ট ডাইরেক্ট)',
+        src: `https://api.vevioz.com/api/button/${type}/${encodeURIComponent(videoId)}`,
+        height: 220
+      });
     }
-    return null;
+
+    return engines;
   }
 
-  async function start(){
-    if(state.busy) return;
+  function renderInAppDownloader(rawUrl, cleanUrl, videoId) {
+    const engines = getEmbedEngines(cleanUrl, videoId);
+    const plat = (detect(cleanUrl) || {}).n || 'Video';
+
+    addHistory({
+      url: rawUrl,
+      name: `${plat} (${state.mode === 'audio' ? state.aq.toUpperCase() : state.vq + 'p'})`,
+      plat: plat,
+      mode: state.mode,
+      t: Date.now()
+    });
+
+    const tabsHtml = engines.map((eng, idx) => `
+      <button type="button" data-eng-idx="${idx}"
+        class="eng-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition ${idx === 0 ? 'bg-violet-600 text-white shadow' : 'bg-white/10 text-slate-300 hover:bg-white/20'}">
+        ${esc(eng.name)}
+      </button>
+    `).join('');
+
+    showResult(`
+      <div class="bg-emerald-500/10 border border-emerald-400/30 rounded-2xl p-4 space-y-3 fade-up">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+          <div class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-lg bg-emerald-500/20 grid place-items-center text-sm">✅</span>
+            <div>
+              <div class="text-sm font-semibold text-emerald-200">ডাউনলোড প্যানেল প্রস্তুত</div>
+              <div class="text-xs text-slate-400">নিচের বাটনে চাপ দিয়ে ফাইল সেভ করুন</div>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5" id="engTabs">${tabsHtml}</div>
+        </div>
+
+        <div class="dl-frame-wrap">
+          <iframe id="dlIframe"
+            src="${esc(engines[0].src)}"
+            style="width:100%; height:${engines[0].height}px; border:none; display:block;"
+            allowtransparency="true"
+            scrolling="yes"
+            sandbox="allow-scripts allow-same-origin allow-forms allow-popups allow-popups-to-escape-sandbox allow-downloads">
+          </iframe>
+        </div>
+
+        <div class="flex items-center justify-between text-[11px] text-slate-400 pt-0.5">
+          <span>ডাউনলোড শুরু না হলে পাশের <b>ইঞ্জিন ২</b> বা <b>ইঞ্জিন ৩</b> সিলেক্ট করুন।</span>
+        </div>
+      </div>
+    `);
+
+    $$('.eng-tab').forEach(btn => {
+      btn.onclick = () => {
+        const idx = parseInt(btn.dataset.engIdx, 10);
+        const chosen = engines[idx];
+        $$('.eng-tab').forEach(b => {
+          b.className = 'eng-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-white/10 text-slate-300 hover:bg-white/20';
+        });
+        btn.className = 'eng-tab px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-violet-600 text-white shadow';
+        const frame = $('#dlIframe');
+        frame.style.height = chosen.height + 'px';
+        frame.src = chosen.src;
+        toast(`${chosen.name} লোড হচ্ছে…`, 'info');
+      };
+    });
+
+    toast('ডাউনলোড বাটন তৈরি হয়েছে 🎉', 'ok');
+  }
+
+  async function startCustomCobalt(cleanUrl, rawUrl) {
+    if (!settings.api) {
+      toast('আগে সেটিংসে কাস্টম API URL দিন', 'err');
+      openSettings();
+      return;
+    }
+    const btn = $('#goBtn');
+    btn.disabled = true;
+    $('#goText').textContent = 'প্রসেস হচ্ছে…';
+    try {
+      const body = { url: cleanUrl, videoQuality: state.vq, audioFormat: state.aq, downloadMode: state.mode, filenameStyle:'pretty', youtubeVideoCodec:'h264' };
+      const headers = { 'Accept':'application/json', 'Content-Type':'application/json' };
+      if (settings.key) headers['Authorization'] = settings.auth + ' ' + settings.key;
+      const res = await fetch(settings.api, { method:'POST', headers, body:JSON.stringify(body) });
+      const data = await res.json();
+      if (data && data.url) {
+        const a = document.createElement('a');
+        a.href = data.url; a.download = data.filename || 'video.mp4'; a.target = '_blank';
+        document.body.appendChild(a); a.click(); a.remove();
+        showResult(`<div class="bg-emerald-500/10 border border-emerald-400/30 rounded-2xl p-4 flex items-center justify-between"><span class="font-semibold text-sm">ডাউনলোড শুরু হয়েছে!</span><a href="${esc(data.url)}" target="_blank" class="btn-main rounded-xl px-4 py-2 text-xs font-semibold">আবার ডাউনলোড</a></div>`);
+      } else {
+        throw new Error(data?.error?.code || 'সার্ভার ত্রুটি');
+      }
+    } catch (e) {
+      showResult(`<div class="bg-rose-500/10 border border-rose-400/30 rounded-2xl p-4 text-sm text-rose-200">⚠️ কাস্টম সার্ভার ব্যর্থ হয়েছে: ${esc(e.message)}</div>`);
+    } finally {
+      btn.disabled = false;
+      $('#goText').textContent = 'ডাউনলোড';
+    }
+  }
+
+  function start(){
     const rawUrl = input.value.trim();
     if(!rawUrl){ toast('প্রথমে একটি লিংক দিন','err'); input.focus(); return; }
     if(!isUrl(rawUrl)){ toast('লিংকটি সঠিক নয় (https:// দিয়ে শুরু হতে হবে)','err'); return; }
 
-    const url = normalizeVideoUrl(rawUrl);
-    const id = ytId(url);
-    const isYT = !!id || /(youtube\.com|youtu\.be|music\.youtube\.com)/i.test(url);
+    const cleanUrl = normalizeVideoUrl(rawUrl);
+    const id = ytId(cleanUrl);
 
-    setBusy(true);
-    $('#result').classList.add('hidden');
-    progStart('ডাউনলোড ইঞ্জিনে সংযোগ হচ্ছে…');
-
-    try {
-      let data = null;
-
-      if (settings.engine === 'custom' && settings.api) {
-        const customHeaders = {};
-        if (settings.key) customHeaders['Authorization'] = settings.auth + ' ' + settings.key;
-        data = await tryCobaltEngine(url, [settings.api], customHeaders);
-      } else {
-        // Step 1: Try Cobalt public nodes
-        data = await tryCobaltEngine(url, PUBLIC_COBALT_NODES);
-
-        // Step 2: If YouTube and Cobalt failed/blocked, try Loader Engine
-        if (!data && isYT) {
-          data = await tryLoaderEngine(url);
-        }
-
-        // Step 3: If YouTube and Loader failed, try Piped Direct Stream Engine
-        if (!data && id) {
-          data = await tryPipedYouTubeEngine(id);
-        }
-      }
-
-      if (!data) {
-        if (isYT && id) {
-          // Provide direct external fallback options if browser-level APIs are rate-limited
-          progFail();
-          showResult(`
-            <div class="bg-amber-500/10 border border-amber-400/30 rounded-2xl p-4 space-y-3">
-              <div class="flex gap-3 items-start">
-                <div class="text-xl">⚠️</div>
-                <div>
-                  <div class="font-semibold text-amber-200">সরাসরি সার্ভার এই মুহূর্তে ব্যস্ত আছে</div>
-                  <div class="text-sm text-slate-300 mt-1">YouTube-এর সাময়িক সীমাবদ্ধতার কারণে সরাসরি ফাইল তৈরি হয়নি। নিচের বিকল্প লিংক থেকে সরাসরি ডাউনলোড করে নিন:</div>
-                </div>
-              </div>
-              <div class="flex flex-wrap gap-2 pt-1">
-                <a href="https://ssyoutube.com/watch?v=${esc(id)}" target="_blank" rel="noopener" class="btn-main rounded-xl px-4 py-2.5 text-sm font-semibold">বিকল্প সার্ভার ১ (HD/MP4)</a>
-                <a href="https://y2mate.nu/en-t1/?v=${esc(id)}" target="_blank" rel="noopener" class="glass hover:bg-white/10 rounded-xl px-4 py-2.5 text-sm font-semibold">বিকল্প সার্ভার ২ (MP3/MP4)</a>
-              </div>
-            </div>`);
-          toast('বিকল্প ডাউনলোড লিংক তৈরি হয়েছে','info');
-          return;
-        }
-        throw new Error('সবগুলো সার্ভার এই মুহূর্তে ব্যস্ত বা ভিডিওটি প্রাইভেট। কিছুক্ষণ পর আবার চেষ্টা করুন।');
-      }
-
-      if(data.status==='tunnel' || data.status==='redirect' || data.status==='stream'){
-        progEnd();
-        const name = data.filename || 'ClickSave_Download.mp4';
-        triggerDownload(data.url, name);
-        addHistory({ url: rawUrl, name, link: data.url, plat: (detect(url)||{}).n || 'Web', mode: state.mode, t: Date.now() });
-        showResult(`
-          <div class="bg-emerald-500/10 border border-emerald-400/30 rounded-2xl p-4 flex flex-col sm:flex-row sm:items-center gap-3">
-            <div class="flex items-center gap-3 min-w-0 flex-1">
-              <div class="w-11 h-11 rounded-xl bg-emerald-500/20 grid place-items-center text-xl shrink-0">✅</div>
-              <div class="min-w-0"><div class="font-semibold">ডাউনলোড প্রস্তুত!</div><div class="text-xs text-slate-400 truncate">${esc(name)}</div></div>
-            </div>
-            <a href="${esc(data.url)}" download="${esc(name)}" target="_blank" rel="noopener" class="btn-main rounded-xl px-5 py-2.5 text-sm font-semibold text-center">সেভ / ডাউনলোড করুন</a>
-          </div>`);
-        toast('ডাউনলোড শুরু হয়েছে 🎉','ok');
-      } else if(data.status==='picker'){
-        progEnd();
-        const items = (data.picker||[]).map((p,i)=>`
-          <a href="${esc(p.url)}" target="_blank" rel="noopener" download class="group relative rounded-xl overflow-hidden bg-black/40 border border-white/10 hover:border-violet-400/60 transition block">
-            ${p.thumb?`<img src="${esc(p.thumb)}" class="w-full aspect-video object-cover" loading="lazy" alt="">`:`<div class="w-full aspect-video grid place-items-center text-3xl bg-white/5">${p.type==='video'?'🎬':p.type==='photo'?'🖼️':'🎞️'}</div>`}
-            <div class="absolute inset-x-0 bottom-0 p-2 bg-gradient-to-t from-black/90 to-transparent text-xs flex items-center justify-between"><span>${p.type==='video'?'ভিডিও':p.type==='photo'?'ছবি':'GIF'} ${i+1}</span><span>⬇</span></div>
-          </a>`).join('');
-        const audio = data.audio ? `<a href="${esc(data.audio)}" target="_blank" rel="noopener" download class="btn-main rounded-xl px-5 py-2.5 text-sm font-semibold inline-block mt-3">🎧 অডিও ডাউনলোড</a>` : '';
-        showResult(`<div class="bg-white/5 border border-white/10 rounded-2xl p-4"><div class="font-semibold mb-3">একাধিক মিডিয়া পাওয়া গেছে — যেটা চান সেটায় ক্লিক করুন</div><div class="grid grid-cols-2 sm:grid-cols-3 gap-3">${items}</div>${audio}</div>`);
-        toast('একাধিক আইটেম পাওয়া গেছে','ok');
-      } else {
-        throw new Error('ভিডিও লিংক প্রসেস করা সম্ভব হয়নি।');
-      }
-    } catch(err) {
-      progFail();
-      let msg = err.message || 'কিছু সমস্যা হয়েছে';
-      showResult(`<div class="bg-rose-500/10 border border-rose-400/30 rounded-2xl p-4 flex gap-3 items-start"><div class="text-xl">⚠️</div><div><div class="font-semibold">ডাউনলোড করা যায়নি</div><div class="text-sm text-slate-300 mt-1">${esc(msg)}</div></div></div>`);
-      toast('ব্যর্থ হয়েছে','err');
-    } finally {
-      setBusy(false);
+    if (settings.engine === 'custom') {
+      startCustomCobalt(cleanUrl, rawUrl);
+    } else {
+      renderInAppDownloader(rawUrl, cleanUrl, id);
     }
   }
   $('#goBtn').onclick = start;
@@ -735,7 +579,7 @@
     }catch{}
   });
 
-  refreshDot(); renderHistory();
+  renderHistory();
   const q = new URLSearchParams(location.search).get('url');
   if(q){ input.value=q; updateDetected(); }
 })();
